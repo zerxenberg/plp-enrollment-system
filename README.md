@@ -10,7 +10,7 @@ An academic enrollment management application connecting student records, curric
 
 [**Open the deployed application**](https://plp-enrollment-system.vercel.app) · [**Browse the source**](https://github.com/zerxenberg/plp-enrollment-system) · [**Report an issue**](https://github.com/zerxenberg/plp-enrollment-system/issues)
 
-![Next.js](https://img.shields.io/badge/Next.js-16.4.2-111827?logo=nextdotjs&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16.5.3-111827?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19.3.0-087ea4?logo=react&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Source-f7df1e?logo=javascript&logoColor=111827)
 ![Supabase](https://img.shields.io/badge/Supabase-Auth%20%26%20Database-3ecf8e?logo=supabase&logoColor=111827)
@@ -153,7 +153,7 @@ See [Admissions integration documentation](docs/integration/admissions-intake.md
 
 | Layer | Verified implementation |
 | --- | --- |
-| Frontend | **Next.js 16.4.2** App Router, **React 19.3.0**, JavaScript, CSS |
+| Frontend | **Next.js 16.5.3** App Router, **React 19.3.0**, JavaScript, CSS |
 | Server | Next.js server actions and route handlers under `src/app/api` |
 | Authentication | Supabase Auth with application role/account checks |
 | Database | Supabase managed **PostgreSQL**, trusted functions and scoped Row Level Security policies |
@@ -171,7 +171,7 @@ Dependency versions are recorded in [`package.json`](package.json) and resolved 
 
 | Tool | Why you need it | Version and installation |
 | --- | --- | --- |
-| **Node.js** | Runs the Next.js server and provides npm | **20.9.0 or newer** is required by the installed Next.js 16.4.2 package. Use a maintained compatible LTS version from [nodejs.org](https://nodejs.org/en/download). |
+| **Node.js** | Runs the Next.js server and provides npm | **20.9.0 or newer** is required by the installed Next.js 16.5.3 package. Use a maintained compatible LTS version from [nodejs.org](https://nodejs.org/en/download). |
 | **npm** | Installs dependencies and runs scripts | Included with Node.js; use a version bundled with a compatible Node release. |
 | **Git** | Clones and updates the repository | [git-scm.com/downloads](https://git-scm.com/downloads); no repository-specific minimum version declared. |
 | **Code editor** | Opens and edits source files | [Visual Studio Code](https://code.visualstudio.com/download) recommended; optional. |
