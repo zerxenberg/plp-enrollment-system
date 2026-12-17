@@ -34,7 +34,7 @@ function queryResult(data, error = null) {
 
 function setup({ accountReady = true, readinessError = null, termError = null,
   sectionStatus = "PLANNED", simulationStatus = "CONFIRMED_SIMULATION",
-  gradeReady = false } = {}) {
+  gradeReady = false, now = "2026-11-30T23:59:59+08:00" } = {}) {
   const calls = [];
   const tableResults = {
     academic_terms: queryResult({
@@ -81,6 +81,12 @@ function setup({ accountReady = true, readinessError = null, termError = null,
     },
   };
   const sandbox = {
+    // Keep the loader's Manila clock inside the fixture window unless testing its cutoff.
+    Date: class extends Date {
+      constructor(...args) {
+        super(...(args.length ? args : [now]));
+      }
+    },
     getStudentContext: async () => accountReady ? context : { kind: "unavailable" },
     requireStudentContext: async () => context,
     loadStudentPublishedReadiness: async () => {
@@ -129,6 +135,19 @@ test("published grades plus Coordinator OPEN section and Registrar RETURNED reco
   assert.equal(data.projectFeeEstimate.estimatedAmount, 300);
   assert.equal(data.acceptedProjectResults.length, 1);
   assert.equal(data.canSubmit, true);
+});
+
+test("a returned student with eligible subjects cannot submit after midnight in Manila", async () => {
+  const { load } = setup({
+    sectionStatus: "OPEN", simulationStatus: "RETURNED", gradeReady: true,
+    now: "2026-12-01T00:00:00+08:00",
+  });
+  const data = await load();
+  assert.equal(data.kind, "ready");
+  assert.equal(data.proposedSubjects.length, 1);
+  assert.equal(data.term.windowOpen, false);
+  assert.equal(data.canSubmit, false);
+  assert.ok(data.blockingReasons.includes("The configured enrollment period is not currently open."));
 });
 
 test("returned student with validated PLANNED sections sees prepared units and verified price but cannot submit", async () => {

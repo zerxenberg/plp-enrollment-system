@@ -53,6 +53,13 @@ const timeLabel = (value) => {
   const hour = Number(match[1]);
   return String(hour % 12 || 12) + ":" + match[2] + (hour < 12 ? " AM" : " PM");
 };
+async function fetchVerifiedAdmissions() {
+  const { data, error } = await supabase.rpc("coordinator_verified_admissions_v1");
+  if (error) throw error;
+  if (!Array.isArray(data)) throw new Error("Verified Admissions response was invalid.");
+  return data;
+}
+
 function Field({ label, children }) {
   return <label className="field">{label}{children}</label>;
 }
@@ -118,28 +125,29 @@ export default function AcademicCoordinatorSectionsSchedules() {
   const [activationRunning, setActivationRunning] = useState(false);
   const [verifiedAdmissions, setVerifiedAdmissions] = useState([]);
   const [verifiedAdmissionsError, setVerifiedAdmissionsError] = useState("");
-  const [verifiedAdmissionsLoading, setVerifiedAdmissionsLoading] = useState(false);
+  const [verifiedAdmissionsLoading, setVerifiedAdmissionsLoading] = useState(true);
   const [verifiedSelectedId, setVerifiedSelectedId] = useState("");
   const [verifiedPlacementBusy, setVerifiedPlacementBusy] = useState(false);
 
-  async function refreshVerifiedAdmissions() {
-    setVerifiedAdmissionsLoading(true);
-    try {
-      const { data, error } = await supabase.rpc("coordinator_verified_admissions_v1");
-      if (error) throw error;
-      if (!Array.isArray(data)) throw new Error("Verified Admissions response was invalid.");
+  function loadVerifiedAdmissions() {
+    return fetchVerifiedAdmissions().then((data) => {
       setVerifiedAdmissions(data);
       setVerifiedAdmissionsError("");
-    } catch (error) {
+    }).catch((error) => {
       setVerifiedAdmissionsError(error?.message || "Verified Admissions records could not be loaded.");
-    } finally {
+    }).finally(() => {
       setVerifiedAdmissionsLoading(false);
-    }
+    });
+  }
+
+  function refreshVerifiedAdmissions() {
+    setVerifiedAdmissionsLoading(true);
+    return loadVerifiedAdmissions();
   }
 
   useEffect(() => {
     if (!isLive || isSyntheticDemo) return;
-    void refreshVerifiedAdmissions();
+    void loadVerifiedAdmissions();
   }, [isLive, isSyntheticDemo]);
 
   async function placeVerifiedAdmission() {
